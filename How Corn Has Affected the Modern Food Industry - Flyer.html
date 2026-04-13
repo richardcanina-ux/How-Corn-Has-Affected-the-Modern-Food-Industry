@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Corn Has Affected the Modern Food Industry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --corn: #E8C84A;
+    --green-dark: #1A3A1A;
+    --green-mid: #2E6B2E;
+    --green-light: #4CAF50;
+    --cream: #FAF6EC;
+    --warm-white: #FFFDF5;
+    --brown: #5C3D1E;
+    --text-dark: #1A1A0F;
+    --text-mid: #3D3D25;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--green-dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATED CORN KERNEL BACKGROUND ── */
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .kernel {
+    position: absolute;
+    width: 6px;
+    height: 9px;
+    background: var(--corn);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0;
+    animation: floatKernel linear infinite;
+  }
+  @keyframes floatKernel {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.18; }
+    90%  { opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem 5rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #2E6B2E 0%, #1A3A1A 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(212,160,23,0.03) 40px,
+        rgba(212,160,23,0.03) 41px
+      );
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-corn-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards, sway 4s ease-in-out 1s infinite;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--cream);
+    max-width: 780px;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(250,246,236,0.65);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 1.2rem 0 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.55s forwards;
+  }
+
+  .hero-authors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+  .author-pill {
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.35);
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(250,246,236,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1.5px solid rgba(250,246,236,0.35);
+    border-bottom: 1.5px solid rgba(250,246,236,0.35);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50%       { transform: rotate(45deg) translateY(5px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    position: relative;
+    z-index: 1;
+    background: var(--corn);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(30,30,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--green-dark);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+  .stat-item:hover::before { transform: scaleX(1); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--brown);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+    max-width: 160px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    position: relative;
+    z-index: 1;
+    background: var(--warm-white);
+  }
+
+  /* ── SECTION SHARED ── */
+  .section {
+    padding: 4rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    border-left: 3px solid var(--green-light);
+    padding-left: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-section {
+    background: var(--green-dark);
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-section::before {
+    content: '\201C';
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    color: rgba(232,200,74,0.07);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .quote-attr {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CORN IS EVERYWHERE ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .product-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 12px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(46,107,46,0.12);
+  }
+  .product-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .product-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+  }
+  .product-detail {
+    font-size: 0.7rem;
+    color: #777;
+    line-height: 1.4;
+  }
+
+  /* ── DONUT CHART SECTION ── */
+  .chart-section {
+    background: var(--cream);
+    padding: 4rem 2rem;
+  }
+  .chart-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 620px) {
+    .chart-inner { grid-template-columns: 1fr; }
+    .stats-band { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(30,30,0,0.12); }
+  }
+  .donut-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .donut-wrap canvas { width: 100% !important; }
+  .donut-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+  }
+  .donut-center-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+  .donut-center-lbl {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #777;
+    margin-top: 3px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 0.85rem;
+  }
+  .legend-item:last-child { border-bottom: none; }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .legend-name { flex: 1; color: var(--text-mid); }
+  .legend-pct { font-weight: 500; color: var(--green-dark); }
+
+  /* ── HFCS LINE CHART ── */
+  .hfcs-section {
+    background: #fff;
+    padding: 4rem 2rem;
+  }
+  .hfcs-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── HEALTH IMPACTS ── */
+  .health-section {
+    background: var(--green-dark);
+    padding: 4rem 2rem;
+    color: var(--cream);
+  }
+  .health-inner { max-width: 900px; margin: 0 auto; }
+  .health-section .section-tag { color: var(--gold-light); border-color: var(--gold); }
+  .health-section .section-title { color: var(--cream); }
+  .impacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(232,200,74,0.18);
+    border-radius: 12px;
+    padding: 1.4rem 1.2rem;
+    transition: background 0.2s;
+  }
+  .impact-card:hover { background: rgba(232,200,74,0.08); }
+  .impact-icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+  .impact-title { font-weight: 500; font-size: 0.9rem; color: var(--gold-light); margin-bottom: 0.4rem; }
+  .impact-body { font-size: 0.8rem; color: rgba(250,246,236,0.7); line-height: 1.6; }
+
+  /* ── SUBSIDIES BAR CHART ── */
+  .subsidy-section {
+    background: var(--cream);
+    padding: 4rem 2rem;
+  }
+  .subsidy-inner { max-width: 900px; margin: 0 auto; }
+
+  /* ── SOURCES ── */
+  .sources-section {
+    background: #fff;
+    padding: 3rem 2rem;
+    border-top: 3px solid var(--corn);
+  }
+  .sources-inner { max-width: 900px; margin: 0 auto; }
+  .source-item {
+    font-size: 0.78rem;
+    color: #555;
+    line-height: 1.7;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .source-item:last-child { border-bottom: none; }
+  .source-item strong { color: var(--green-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: rgba(250,246,236,0.45);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating kernels -->
+<div class="bg-pattern" id="bgPattern"></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-eyebrow">Food Matters Symposium &nbsp;·&nbsp; April 15, 2026 &nbsp;·&nbsp; ENC 1102</p>
+  <span class="hero-corn-icon">🌽</span>
+  <h1 class="hero-title">How <em>Corn</em> Has Affected the Modern Food Industry</h1>
+  <p class="hero-subtitle">From government subsidies to your grocery cart — the hidden story of America's most dominant crop and what it's doing to our health.</p>
+  <div class="hero-authors">
+    <span class="author-pill">Lucas Alvarado</span>
+    <span class="author-pill">Richard Canina Miranda</span>
+    <span class="author-pill">Isaac Suarez</span>
+    <span class="author-pill">Jose Venero</span>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── STATS BAND ── -->
+<div class="stats-band">
+  <div class="stat-item">
+    <div class="stat-num">$116B+</div>
+    <div class="stat-label">in corn subsidies paid by the U.S. government from 1995 to 2021</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">42%</div>
+    <div class="stat-label">of U.S. adults are obese — triple the rate before HFCS was introduced</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">~35 lbs</div>
+    <div class="stat-label">of high-fructose corn syrup consumed per American per year on average</div>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    <div class="quote-inner">
+      <p class="quote-text">"If you ate today, you almost certainly ate corn — you just didn't know it."</p>
+      <p class="quote-attr">The central finding of this research</p>
+    </div>
+  </div>
+
+  <!-- CORN IS EVERYWHERE -->
+  <section class="section reveal">
+    <p class="section-tag">The Problem</p>
+    <h2 class="section-title">Corn is hidden in nearly everything we eat</h2>
+    <p style="font-size:0.95rem; color:#555; max-width:660px; line-height:1.8;">
+      U.S. agricultural policy subsidizes commodity crops like corn at massive scale, creating a surplus that floods our food system as cheap sweeteners, animal feed, and industrial ingredients. Corn-based products become the most affordable option — while whole foods get left behind.
+    </p>
+    <div class="products-grid">
+      <div class="product-card"><span class="product-icon">🥤</span><div class="product-name">Sodas & Juices</div><div class="product-detail">High-fructose corn syrup as primary sweetener</div></div>
+      <div class="product-card"><span class="product-icon">🍟</span><div class="product-name">Snacks & Chips</div><div class="product-detail">Corn starch, corn oil, corn flour base</div></div>
+      <div class="product-card"><span class="product-icon">🥩</span><div class="product-name">Meat & Poultry</div><div class="product-detail">Animals fed primarily on corn-based feed</div></div>
+      <div class="product-card"><span class="product-icon">🧀</span><div class="product-name">Processed Cheese</div><div class="product-detail">Corn-derived emulsifiers and fillers</div></div>
+      <div class="product-card"><span class="product-icon">🥣</span><div class="product-name">Cereals</div><div class="product-detail">Corn flour, corn syrup, corn starch</div></div>
+      <div class="product-card"><span class="product-icon">🍞</span><div class="product-name">Bread & Baked Goods</div><div class="product-detail">HFCS used for shelf life and sweetness</div></div>
+      <div class="product-card"><span class="product-icon">🥛</span><div class="product-name">Dairy Products</div><div class="product-detail">Corn-fed cows; corn syrup in flavored milks</div></div>
+      <div class="product-card"><span class="product-icon">💊</span><div class="product-name">Vitamins & Meds</div><div class="product-detail">Corn-derived binders and coatings</div></div>
+    </div>
+  </section>
+
+  <!-- DONUT CHART -->
+  <div class="chart-section">
+    <div class="chart-inner">
+      <div class="reveal">
+        <p class="section-tag">By The Numbers</p>
+        <h2 class="section-title">Where does the U.S. corn crop actually go?</h2>
+        <p style="font-size:0.88rem; color:#666; line-height:1.8; margin-bottom:1.5rem;">Only a fraction of corn is used directly as food — yet it enters our diet indirectly through nearly every channel.</p>
+        <div id="donutLegend"></div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s;">
+        <div class="donut-wrap">
+          <canvas id="donutChart" width="280" height="280" role="img" aria-label="Donut chart of U.S. corn crop end uses">Corn use: Ethanol 38%, Animal feed 36%, Exports 13%, Food/HFCS 10%, Other 3%.</canvas>
+          <div class="donut-center">
+            <div class="donut-center-num">100%</div>
+            <div class="donut-center-lbl">of crop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HFCS LINE CHART -->
+  <div class="hfcs-section">
+    <div class="hfcs-inner reveal">
+      <p class="section-tag">40 Years of Data</p>
+      <h2 class="section-title">The rise — and slight fall — of HFCS in America</h2>
+      <p style="font-size:0.88rem; color:#666; line-height:1.8; margin-bottom:2rem; max-width:600px;">
+        Since its introduction in 1970, high-fructose corn syrup reshaped the American diet. DeChristopher (2024) documents how 40+ years of excess fructose exposure has altered gut health and contributed to chronic disease.
+      </p>
+      <div style="position:relative; width:100%; height:280px;">
+        <canvas id="hfcsChart" role="img" aria-label="Line chart of U.S. per-capita HFCS consumption 1970 to 2019, peaking around 2000">HFCS consumption rose from near zero in 1970 to 60 lbs/person by 2000, then declined to 25 lbs by 2019.</canvas>
+      </div>
+      <p style="font-size:0.72rem; color:#aaa; margin-top:0.8rem;">Source: USDA food availability data; DeChristopher, L. (2024), Nutrition Journal</p>
+    </div>
+  </div>
+
+  <!-- HEALTH IMPACTS -->
+  <div class="health-section">
+    <div class="health-inner">
+      <p class="section-tag">Public Health</p>
+      <h2 class="section-title reveal">What is corn doing to our bodies?</h2>
+      <p class="reveal" style="font-size:0.9rem; color:rgba(250,246,236,0.65); max-width:600px; line-height:1.8; margin-bottom:0.5rem;">
+        Research connects corn-based diets not just to obesity, but to a cascade of chronic health conditions — especially in children. The problem isn't corn itself; it's the industrial scale at which it dominates our food supply.
+      </p>
+      <div class="impacts-grid">
+        <div class="impact-card reveal">
+          <span class="impact-icon">🧬</span>
+          <div class="impact-title">Fructose Malabsorption</div>
+          <div class="impact-body">HFCS and apple juice alone can exceed safe fructose thresholds, especially in children, disrupting gut microbiome health.</div>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:0.1s;">
+          <span class="impact-icon">📈</span>
+          <div class="impact-title">Obesity Epidemic</div>
+          <div class="impact-body">U.S. adult obesity has tripled since HFCS was introduced in the 1970s, rising from ~14% to 42% by 2020.</div>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:0.2s;">
+          <span class="impact-icon">🫁</span>
+          <div class="impact-title">Chronic Disease</div>
+          <div class="impact-body">Links to asthma, metabolic syndrome, and type 2 diabetes have been identified in populations with high HFCS consumption.</div>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:0.3s;">
+          <span class="impact-icon">🥗</span>
+          <div class="impact-title">Hidden Malnutrition</div>
+          <div class="impact-body">People consume excessive calories from corn derivatives while still lacking essential vitamins and minerals — a paradox of modern diet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSIDY BAR CHART -->
+  <div class="subsidy-section">
+    <div class="subsidy-inner reveal">
+      <p class="section-tag">Policy & Power</p>
+      <h2 class="section-title">The subsidy gap tells the whole story</h2>
+      <p style="font-size:0.88rem; color:#666; line-height:1.8; margin-bottom:2rem; max-width:600px;">
+        Fields (2004) showed that U.S. farm policy created this crisis: corn receives over 5× more federal support than all fruits and vegetables combined, making cheap processed food the rational economic choice for millions of families.
+      </p>
+      <div style="position:relative; width:100%; height:340px;">
+        <canvas id="subsidyChart" role="img" aria-label="Horizontal bar chart of U.S. federal crop subsidies 1995-2021, corn highest at 116 billion">Corn $116.6B, Soybeans $44B, Wheat $39.3B, Cotton $37.2B, Sorghum $9.8B, Rice $8.2B, Peanuts $5B, Fruits & Veg $1.8B.</canvas>
+      </div>
+      <p style="font-size:0.72rem; color:#aaa; margin-top:0.8rem;">Source: Environmental Working Group Farm Subsidy Database; Fields, S. (2004), Environmental Health Perspectives</p>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources-section">
+    <div class="sources-inner reveal">
+      <p class="section-tag">Bibliography</p>
+      <h2 class="section-title" style="font-size:1.4rem; margin-bottom:1.2rem;">Annotated Sources</h2>
+      <div class="source-item">
+        <strong>DeChristopher, L. (2024).</strong> "40 Years of Adding More Fructose to High Fructose Corn Syrup than Is Safe, through the Lens of Malabsorption and Altered Gut Health." <em>Nutrition Journal</em>, 23(1), 1–19. — Connects HFCS to chronic disease via USDA food data 1970–2019.
+      </div>
+      <div class="source-item">
+        <strong>Fields, S. (2004).</strong> "The Fat of the Land: Do Agricultural Subsidies Foster Poor Health?" <em>Environmental Health Perspectives.</em> — Links U.S. corn subsidies directly to processed food dominance and rising obesity.
+      </div>
+      <div class="source-item">
+        <strong>Nolan, E. & Santos, P. (2019).</strong> "Genetic Modification and Yield Risk: A Stochastic Dominance Analysis of Corn in the USA." <em>PLoS ONE</em>, 14(10). — Analyzes GM corn's role in yield stabilization and farmer dependency.
+      </div>
+      <div class="source-item">
+        <strong>The Monsanto Papers. (2018).</strong> <em>Films Media Group.</em> — Documentary examining glyphosate-based GMO corn systems and the scientific controversy surrounding them.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Presented at the <span>Food Matters Symposium</span> · April 15, 2026 · Miami Dade College · ENC 1102 with Prof. Mise</p>
+  <p style="margin-top:0.4rem;">Lucas Alvarado &nbsp;·&nbsp; Richard Canina Miranda &nbsp;·&nbsp; Isaac Suarez &nbsp;·&nbsp; Jose Venero</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── FLOATING KERNELS ──
+const bp = document.getElementById('bgPattern');
+for (let i = 0; i < 28; i++) {
+  const k = document.createElement('div');
+  k.className = 'kernel';
+  k.style.cssText = `left:${Math.random()*100}%;width:${4+Math.random()*5}px;height:${7+Math.random()*6}px;animation-duration:${12+Math.random()*18}s;animation-delay:${Math.random()*15}s;`;
+  bp.appendChild(k);
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── DONUT CHART ──
+const cornColors = ['#185FA5','#2E7D32','#BA7517','#C62828','#546E7A'];
+const cornLabels = ['Ethanol','Animal Feed','Exports','Food / HFCS','Other'];
+const cornData   = [38, 36, 13, 10, 3];
+
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: { labels: cornLabels, datasets: [{ data: cornData, backgroundColor: cornColors, borderWidth: 2, borderColor: '#FAF6EC', hoverOffset: 6 }] },
+  options: {
+    responsive: false, cutout: '62%',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } } },
+    animation: { animateRotate: true, duration: 1200 }
+  }
+});
+
+// Legend
+const legend = document.getElementById('donutLegend');
+cornLabels.forEach((lbl, i) => {
+  const row = document.createElement('div');
+  row.className = 'legend-item';
+  row.innerHTML = `<span class="legend-dot" style="background:${cornColors[i]}"></span><span class="legend-name">${lbl}</span><span class="legend-pct">${cornData[i]}%</span>`;
+  legend.appendChild(row);
+});
+
+// ── HFCS LINE CHART ──
+new Chart(document.getElementById('hfcsChart'), {
+  type: 'line',
+  data: {
+    labels: ['1970','1975','1980','1985','1990','1995','2000','2005','2010','2015','2019'],
+    datasets: [{
+      label: 'HFCS (lbs/person/year)',
+      data: [0.5, 5, 19, 37, 49, 56, 60, 55, 45, 33, 25],
+      borderColor: '#2E7D32', backgroundColor: 'rgba(46,107,46,0.08)',
+      fill: true, tension: 0.45, pointBackgroundColor: '#2E7D32',
+      pointRadius: 5, pointHoverRadius: 7, borderWidth: 2.5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'lbs per person / year', font: { size: 11 }, color: '#888' }, ticks: { font: { size: 11 }, color: '#888' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { ticks: { font: { size: 11 }, color: '#888', autoSkip: false, maxRotation: 0 }, grid: { display: false } }
+    }
+  }
+});
+
+// ── SUBSIDY BAR CHART ──
+new Chart(document.getElementById('subsidyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Corn','Soybeans','Wheat','Cotton','Sorghum','Rice','Peanuts','Fruits & Veg'],
+    datasets: [{
+      label: 'Subsidies (billions USD)',
+      data: [116.6, 44.0, 39.3, 37.2, 9.8, 8.2, 5.0, 1.8],
+      backgroundColor: ['#2E7D32','#4CAF50','#66BB6A','#81C784','#A5D6A7','#C8E6C9','#DCEDC8','#E8F5E9'],
+      borderRadius: 5, borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Billions USD (1995–2021)', font: { size: 11 }, color: '#888' }, ticks: { font: { size: 11 }, color: '#888' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      y: { ticks: { font: { size: 12 }, color: '#444' }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
